@@ -1,0 +1,94 @@
+
+:root{
+    --bg-1: #0f172a;
+    --bg-2: #0ea5a6;
+    --accent: #7c3aed;
+    --muted: #94a3b8;
+    --glass: rgba(255,255,255,0.06);
+    --card-bg: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    color:#e6eef8;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.09), transparent),
+                            linear-gradient(180deg,var(--bg-1), #021128 60%);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+.container{
+    max-width:1100px;
+    margin:0 auto;
+    padding:30px 20px;
+}
+
+header{
+    padding:48px 20px;
+    text-align:center;
+    position:relative;
+}
+header h1{
+    margin:0 0 10px;
+    font-size:36px;
+    letter-spacing:0.6px;
+    background: linear-gradient(90deg,var(--accent),#06b6d4);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+header p{color:var(--muted);margin:0;font-size:15px}
+
+/* Animated floating blobs */
+header::before, header::after{
+    content:'';position:absolute;border-radius:50%;opacity:0.35;filter:blur(60px);z-index:0;
+}
+header::before{width:240px;height:240px;left:-40px;top:-40px;background:linear-gradient(45deg,#7c3aed,#06b6d4)}
+header::after{width:180px;height:180px;right:-30px;bottom:-30px;background:linear-gradient(45deg,#06b6d4,#7c3aed)}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:24px;
+    margin:28px 0 40px;
+    position:relative;
+    z-index:1;
+}
+
+.card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border:1px solid rgba(255,255,255,0.04);
+    padding:22px;border-radius:14px;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    transition: transform 400ms cubic-bezier(.2,.9,.3,1), box-shadow 300ms;
+    text-align:center;backdrop-filter: blur(6px);
+}
+.card:hover{transform:translateY(-14px) scale(1.02);box-shadow:0 20px 40px rgba(2,6,23,0.7)}
+.icon{font-size:46px;margin-bottom:10px;display:inline-block}
+.card h2{margin:8px 0;font-size:18px;color:#fff}
+.price{color:var(--accent);font-weight:700;margin:10px 0}
+
+.card button{background:linear-gradient(90deg,var(--accent),#06b6d4);border:none;padding:10px 18px;border-radius:10px;color:white;cursor:pointer;font-weight:600}
+.card button:hover{transform:translateY(-2px)}
+
+/* Contact form styles */
+.contact{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:28px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);margin-bottom:40px}
+.contact h2{color:#fff;margin-top:0}
+.contact form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact input,.contact textarea{grid-column:span 2;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#e6eef8;resize:vertical}
+.contact input::placeholder,.contact textarea::placeholder{color:#94a3b8}
+.contact input[type='text'],.contact input[type='email']{height:44px}
+.contact textarea{min-height:120px}
+.contact form button{grid-column:span 2;justify-self:start;padding:10px 20px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#06b6d4);border:none;color:#fff;font-weight:700}
+.contact p#status{margin-top:8px;color:#c7f9ff}
+
+footer{padding:20px 0;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02)}
+
+@media (max-width:720px){
+    header h1{font-size:28px}
+    .contact form{grid-template-columns:1fr}
+    .contact input,.contact textarea{grid-column:span 1}
+}
+
